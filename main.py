@@ -105,10 +105,60 @@ class SearchRAGPlugin(Star):
             await self._initialize_vec_db()
             await self.db.initialize()
             await self.task_manager.start()
+            await self._auto_create_tasks()
             self._initialized = True
             logger.info("插件初始化完成")
         except Exception as e:
             logger.error(f"插件初始化失败: {e}")
+
+    async def _auto_create_tasks(self):
+        """根据配置自动创建定时搜索任务"""
+        try:
+            scheduler_cfg = get_section(self.config, "scheduler")
+            if not scheduler_cfg.get("enabled", True):
+                return
+
+            keywords = get_search_keywords(self.config)
+            if not keywords:
+                return
+
+            search_times = scheduler_cfg.get("search_times", "08:00,12:00,18:00")
+            times = [t.strip() for t in search_times.split(",") if t.strip()]
+
+            if not times:
+                return
+
+            # 检查是否已有相同配置的任务
+            existing_tasks = await self.db.get_scheduled_tasks()
+            existing_keywords_sets = set()
+            for task in existing_tasks:
+                key = tuple(sorted(task.get("keywords", [])))
+                existing_keywords_sets.add(key)
+
+            new_keywords = tuple(sorted(keywords))
+            if new_keywords in existing_keywords_sets:
+                logger.info("配置的关键词任务已存在，跳过自动创建")
+                return
+
+            # 为每个时间点创建定时任务
+            for time_str in times:
+                parts = time_str.split(":")
+                if len(parts) == 2:
+                    hour, minute = parts[0], parts[1]
+                    cron_expr = f"{minute} {hour} * * *"
+
+                    task_name = f"自动搜索-{time_str}"
+                    await self.task_manager.add_task(
+                        user_id="system",
+                        group_id="auto",
+                        task_name=task_name,
+                        keywords=keywords,
+                        schedule_time=cron_expr,
+                    )
+                    logger.info(f"已创建定时任务: {task_name}, 关键词: {keywords}")
+
+        except Exception as e:
+            logger.error(f"自动创建定时任务失败: {e}")
 
     async def _initialize_providers(self):
         """初始化 AstrBot Provider"""
