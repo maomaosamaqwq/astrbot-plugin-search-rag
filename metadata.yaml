@@ -2,7 +2,7 @@ name: astrbot_plugin_search_rag
 author: Your Name
 version: 1.0.0
 description: 定时搜索、内容汇总、RAG 检索插件（兼容 AstrBot 知识库）
-repo: https://github.com/your-repo/astrbot-plugin-search-rag
+repo: https://github.com/maomaosamaqwq/astrbot-plugin-search-rag
 display_name: 智能搜索 RAG
 short_desc: 多引擎搜索 + 语义检索 + 每日汇总
 astrbot_version: ">=4.16,<5"
