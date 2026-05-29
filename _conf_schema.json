@@ -1,0 +1,148 @@
+{
+    "search_engines": {
+        "description": "搜索引擎配置",
+        "type": "object",
+        "items": {
+            "default": {
+                "description": "默认搜索引擎",
+                "type": "string",
+                "options": ["baidu", "google", "bing", "github", "stackoverflow", "arxiv"],
+                "default": "baidu"
+            },
+            "available": {
+                "description": "启用的搜索引擎（逗号分隔）",
+                "type": "string",
+                "hint": "baidu,google,bing,github,stackoverflow,arxiv",
+                "default": "baidu,google,bing"
+            }
+        }
+    },
+    "scheduler": {
+        "description": "定时任务配置",
+        "type": "object",
+        "items": {
+            "enabled": {
+                "description": "启用定时搜索",
+                "type": "bool",
+                "default": true
+            },
+            "search_times": {
+                "description": "搜索时间（逗号分隔，如 08:00,12:00,18:00）",
+                "type": "string",
+                "default": "08:00,12:00,18:00"
+            },
+            "keywords": {
+                "description": "搜索关键词（每行一个）",
+                "type": "text",
+                "default": ""
+            },
+            "summary_time": {
+                "description": "每日汇总时间",
+                "type": "string",
+                "default": "20:00"
+            }
+        }
+    },
+    "rerank": {
+        "description": "重排序配置",
+        "type": "object",
+        "items": {
+            "enabled": {
+                "description": "启用重排序",
+                "type": "bool",
+                "default": true
+            },
+            "provider_id": {
+                "description": "重排序使用的 LLM Provider ID（留空使用默认）",
+                "type": "string",
+                "_special": "select_provider",
+                "default": ""
+            },
+            "threshold": {
+                "description": "相关性阈值",
+                "type": "float",
+                "default": 0.5,
+                "slider": {"min": 0.0, "max": 1.0, "step": 0.05}
+            }
+        }
+    },
+    "rag": {
+        "description": "RAG 检索配置",
+        "type": "object",
+        "items": {
+            "enabled": {
+                "description": "启用 RAG 检索",
+                "type": "bool",
+                "default": true
+            },
+            "top_k": {
+                "description": "返回结果数",
+                "type": "int",
+                "default": 5,
+                "slider": {"min": 1, "max": 20, "step": 1}
+            },
+            "similarity_threshold": {
+                "description": "相似度阈值",
+                "type": "float",
+                "default": 0.6,
+                "slider": {"min": 0.0, "max": 1.0, "step": 0.05}
+            }
+        }
+    },
+    "safety": {
+        "description": "安全配置",
+        "type": "object",
+        "items": {
+            "filter_enabled": {
+                "description": "启用内容过滤",
+                "type": "bool",
+                "default": true
+            },
+            "blocked_keywords": {
+                "description": "敏感词（每行一个）",
+                "type": "text",
+                "default": "色情\n暴力\n赌博\n违法"
+            },
+            "rate_limit": {
+                "description": "每分钟搜索次数限制",
+                "type": "int",
+                "default": 10,
+                "slider": {"min": 1, "max": 100, "step": 1}
+            }
+        }
+    },
+    "display": {
+        "description": "显示配置",
+        "type": "object",
+        "items": {
+            "format": {
+                "description": "结果格式",
+                "type": "string",
+                "options": ["card", "text"],
+                "labels": ["卡片", "文本"],
+                "default": "card"
+            },
+            "max_results": {
+                "description": "显示数量",
+                "type": "int",
+                "default": 5,
+                "slider": {"min": 1, "max": 10, "step": 1}
+            },
+            "show_snippet": {
+                "description": "显示摘要",
+                "type": "bool",
+                "default": true
+            },
+            "show_url": {
+                "description": "显示链接",
+                "type": "bool",
+                "default": true
+            },
+            "show_score": {
+                "description": "显示相关性分数",
+                "type": "bool",
+                "default": true
+            }
+        }
+    }
+}

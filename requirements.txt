@@ -1,0 +1,28 @@
+# AstrBot 框架
+astrbot>=1.0.0
+
+# 搜索引擎
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+httpx>=0.25.0
+
+# 定时任务
+apscheduler>=3.10.0
+
+# 向量存储
+faiss-cpu>=1.7.4
+chromadb>=0.4.0
+
+# 数据库
+sqlalchemy>=2.0.0
+aiosqlite>=0.19.0
+
+# 工具库
+pydantic>=2.0.0
+python-dateutil>=2.8.0
+pyyaml>=6.0
+jinja2>=3.1.0
+
+# 日志
+loguru>=0.7.0
